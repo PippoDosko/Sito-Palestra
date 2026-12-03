@@ -27,7 +27,7 @@ const COURSE_COLORS = { pump: "var(--orange)", pilates: "var(--purple)", triform
 // Telefono della palestra, come va mostrato (es. "0523 123456"). DA INSERIRE.
 const PHONE = "0523 500928";
 // Link d'invito al gruppo WhatsApp dei corsi (es. "https://chat.whatsapp.com/XXXX"). DA INSERIRE.
-const WHATSAPP_GROUP = "";
+const WHATSAPP_GROUP = "https://chat.whatsapp.com/GH9FyM7tPd0IJKG4NhW4jX";
 
 /* ========================================================= */
 

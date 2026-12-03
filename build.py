@@ -342,11 +342,10 @@ def artifact():
     # nella pagina pubblicata su Claude la cartografia è bloccata: niente pulsante della mappa, resta la cartolina
     body = re.sub(r'data-leaflet-js="[^"]*"', 'data-leaflet-js=""', body)
     out = "\n".join([title, '<meta name="claude:viewport-fit-sides" content="cover">', fonts, style, body])
-    dest = pathlib.Path("/tmp/claude-0/-home-claude/09079919-c381-5bfc-ad5e-cabd613b0d76/scratchpad/sportcenter2-pubblicato.html")
+    dest = ROOT / "pagina-claude.html"  # copia per la pagina pubblicata su Claude (non va su GitHub)
     dest.write_text(out)
     print("ok", dest.name, len(out)//1024, "KB")
 
 preview()
 # Copia per la pagina pubblicata su Claude: solo dentro la sessione di lavoro
-if pathlib.Path("/tmp/claude-0").exists():
-    artifact()
+artifact()
