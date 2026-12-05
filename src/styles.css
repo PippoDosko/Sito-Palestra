@@ -593,4 +593,4 @@ html.menu-open{overflow:hidden}
   .staff > .person:last-child:nth-child(even){min-height:300px}
   .staff > .person:last-child:nth-child(even) .person-body{justify-content:center;padding:32px}
 }
-@media (min-width:761px){ .staff{grid-auto-rows:1fr} }
+@media (min-width:601px){ .staff{grid-auto-rows:1fr} }
