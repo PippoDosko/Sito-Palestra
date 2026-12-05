@@ -570,3 +570,15 @@ html.menu-open{overflow:hidden}
 /* Corsi: avviso nei giorni senza lezioni */
 .today-note{display:flex;align-items:center;gap:10px;margin:-6px 0 16px;color:var(--chalk-2);font-weight:600}
 .today-note::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+
+/* Personale con 6 schede: il presidente occupa due colonne e due righe, le altre 5 riempiono la griglia */
+.lead-person{grid-row:span 2}
+@media (max-width:1040px){
+  .lead-person{grid-row:auto}
+  .staff > .person:last-child:nth-child(even){grid-column:span 2;flex-direction:row}
+  .staff > .person:last-child:nth-child(even) .ph-block{flex:0 0 50%;aspect-ratio:auto}
+}
+@media (max-width:600px){
+  .staff > .person:last-child:nth-child(even){grid-column:auto;flex-direction:column}
+  .staff > .person:last-child:nth-child(even) .ph-block{flex:none;aspect-ratio:4/3}
+}
