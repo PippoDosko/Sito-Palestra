@@ -126,10 +126,12 @@ PAGES = [
      "Abbonamenti dal mensile all'annuale, ingresso giornaliero e tariffe ragazzi, per soci e non soci."),
     ("dove-trovarci.html", "Dove trovarci",  "var(--orange)", "Dove trovarci · Sport's Center 2",
      "Orari di apertura, indirizzo, telefono e mappa dello Sport's Center 2 a Roveleto di Cadeo."),
+    ("app.html",           "La nostra app",  "var(--orange)", "La nostra app · Sport's Center 2",
+     "L'app dello Sport's Center 2 è in arrivo."),
     ("privacy.html",       "Privacy e cookie", "var(--chalk)", "Privacy e cookie · Sport's Center 2",
      "Informativa sulla privacy e sui cookie del sito dello Sport's Center 2."),
 ]
-NOT_IN_MENU = {"index.html", "privacy.html"}  # la home si raggiunge dal logo, la privacy dal piè di pagina
+NOT_IN_MENU = {"index.html", "privacy.html", "app.html"}  # la home si raggiunge dal logo, la privacy dal piè di pagina
 STRIPE = '<div class="stripe"><span></span><span></span><span></span><span></span><span></span></div>'
 
 def nav(current):
@@ -139,7 +141,7 @@ def nav(current):
             continue
         cls = ' active" aria-current="page' if f == current else ""
         items.append(f'<li><a class="nav-link{cls}" href="{f}" style="--c:{color}">{label}</a></li>')
-    items.append('<li class="menu-extra"><a class="btn" href="index.html#app">La nostra app · in arrivo</a>'
+    items.append('<li class="menu-extra"><a class="btn" href="app.html">La nostra app · in arrivo</a>'
                  '<p>Via Cavour 3 · Roveleto di Cadeo (PC)</p></li>')
     return "\n      ".join(items)
 
@@ -185,7 +187,7 @@ def page(f, title, desc, a=INLINE):
     <ul class="links">
       {nav(f)}
     </ul>
-    <a class="btn nav-call" href="index.html#app">La nostra app</a>
+    <a class="btn nav-call" href="app.html"{' aria-current="page"' if f == "app.html" else ""}>La nostra app</a>
     <button class="menu-btn" aria-label="Apri il menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </nav>
 </header>

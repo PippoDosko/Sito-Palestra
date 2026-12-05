@@ -630,7 +630,7 @@ html.menu-open{overflow:hidden}
   color:var(--accent);border:1px solid rgba(245,146,47,.45);padding:8px 12px;border-radius:999px}
 .soon .dot{background:var(--accent);position:relative}
 .soon .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:ping 2.4s var(--ease-out) infinite}
-.app-copy h2{font-size:clamp(2.6rem,6vw,4.2rem);line-height:.88}
+.app-copy h1,.app-copy h2{font-size:clamp(3rem,7vw,5.2rem);line-height:.88}
 .app-copy p{color:var(--chalk-2);font-size:1.05rem}
 .app-follow{font-size:.95rem!important}
 .app-follow a{color:var(--chalk);text-decoration-color:var(--accent);text-underline-offset:3px}
@@ -652,4 +652,5 @@ html.menu-open{overflow:hidden}
   .phone{width:160px}
 }
 @media (prefers-reduced-motion:reduce){ .soon .dot::after,.phone-screen .bar::after{animation:none} }
-#app{scroll-margin-top:100px}
+main > .app-teaser:first-child{margin-top:56px}
+@media (max-width:760px){main > .app-teaser:first-child{margin-top:32px}}
