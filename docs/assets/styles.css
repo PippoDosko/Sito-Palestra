@@ -566,3 +566,7 @@ html.menu-open{overflow:hidden}
   .lead-person .person-body{padding:22px 24px 26px}
   .lead-person h2{font-size:1.8rem}
 }
+
+/* Corsi: avviso nei giorni senza lezioni */
+.today-note{display:flex;align-items:center;gap:10px;margin:-6px 0 16px;color:var(--chalk-2);font-weight:600}
+.today-note::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}

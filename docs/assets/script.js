@@ -238,3 +238,21 @@ if (gallery && lb && typeof lb.showModal === "function") {
     x0 = null;
   });
 }
+
+// Calendario corsi: nei giorni senza lezioni lo dice, e indica la prossima
+const note = document.getElementById("today-note");
+if (note) {
+  const hasToday = Object.values(COURSE_SLOTS).some(sl => sl.some(s => s[0] === today));
+  if (!hasToday) {
+    for (let k = 1; k <= 7; k++) {
+      const d = (today + k) % 7;
+      const next = Object.entries(COURSE_SLOTS).flatMap(([c, sl]) => sl.filter(s => s[0] === d).map(s => [c, s[1]]))
+        .sort((a, b) => toMin(a[1]) - toMin(b[1]))[0];
+      if (next) {
+        note.textContent = `Oggi niente corsi. Si riprende ${k === 1 ? "domani" : HOURS[d][0].toLowerCase()} alle ${fmt(next[1])} con ${COURSE_NAMES[next[0]]}.`;
+        note.hidden = false;
+        break;
+      }
+    }
+  }
+}
