@@ -667,3 +667,8 @@ main > .app-teaser:first-child{margin-top:56px}
 @media (max-width:600px){ .person .person-img{aspect-ratio:4/5;object-position:50% 25%} }
 @media (min-width:601px){ .staff > .lead-person .person-img{object-position:50% 10%} }
 @media (max-width:600px){ .person .ph-block{aspect-ratio:4/5} }
+/* Presidente: foto meno ravvicinata, si vede fino al busto */
+@media (min-width:601px){
+  .staff > .lead-person{height:320px}
+  .staff > .lead-person .person-img{flex:0 0 auto;width:auto;height:100%;aspect-ratio:3/4;object-position:50% 30%}
+}
