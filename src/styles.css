@@ -669,3 +669,8 @@ main > .app-teaser:first-child{margin-top:56px}
   .staff > .lead-person{height:320px}
   .staff > .lead-person .person-img{flex:0 0 auto;width:auto;height:100%;aspect-ratio:3/4;object-position:50% 30%}
 }
+/* Presidente: stessa inquadratura delle altre schede (4:3, volto e spalle) */
+@media (min-width:601px){
+  .staff > .lead-person{height:260px}
+  .staff > .lead-person .person-img{aspect-ratio:4/3;object-position:50% 8%}
+}
