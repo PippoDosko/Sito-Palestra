@@ -29,6 +29,9 @@ PHOTOS = {
     "outdoor":    (None,                 (640, 1200), ROW),
     "spogliatoi": ((0, 380, 1200, 900),  (640, 1200), ROW),
     "ingresso":   ((0, 250, 1170, 780),  (640, 1170), "(max-width: 860px) 100vw, 480px"),
+    # staff: foto verticali 896x1200 dei componenti dello staff
+    **{s: (None, (420, 840), "(max-width: 600px) 100vw, (max-width: 1040px) 33vw, 240px")
+       for s in ("staff-pierpaolo", "staff-sabini", "staff-mlodigiani", "staff-moia")},
     **{g: (None, (480, 960), GAL) for g in ("g-macchine", "g-manubri", "g-rack", "g-funzionale", "g-dischi", "g-reception", "g-triform")},
 }
 SITE_URL = "https://pippodosko.github.io/Sito-Palestra/"  # da aggiornare con il dominio definitivo
