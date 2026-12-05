@@ -579,3 +579,18 @@ html.menu-open{overflow:hidden}
   .staff > .person:last-child:nth-child(even){grid-column:auto;flex-direction:column}
   .staff > .person:last-child:nth-child(even) .ph-block{flex:none;aspect-ratio:4/3}
 }
+
+/* Personale: tre colonne fino a 760px (schede tutte uguali), poi due colonne */
+@media (max-width:1040px) and (min-width:761px){
+  .staff{grid-template-columns:repeat(3,1fr)}
+  .lead-person{grid-column:span 2;grid-row:span 2;flex-direction:column}
+  .lead-person .ph-block{flex:1 1 auto;aspect-ratio:auto;min-height:0}
+  .lead-person .person-body{flex:none;padding:24px 26px 28px}
+  .staff > .person:last-child:nth-child(even){grid-column:auto;flex-direction:column}
+  .staff > .person:last-child:nth-child(even) .ph-block{flex:none;aspect-ratio:4/3}
+}
+@media (max-width:760px) and (min-width:601px){
+  .staff > .person:last-child:nth-child(even){min-height:300px}
+  .staff > .person:last-child:nth-child(even) .person-body{justify-content:center;padding:32px}
+}
+@media (min-width:761px){ .staff{grid-auto-rows:1fr} }
