@@ -622,3 +622,37 @@ html.menu-open{overflow:hidden}
   .staff > .person:not(.lead-person) .person-body,
   .staff > .person:last-child:nth-child(even):not(.lead-person) .person-body{min-height:176px}
 }
+
+/* ---------- Home: "La nostra app" in arrivo ---------- */
+.app-teaser{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;margin-bottom:96px;
+  background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-lg);padding-block:44px;overflow:hidden;position:relative}
+.app-teaser::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(245,146,47,.18),transparent);pointer-events:none}
+.app-copy{display:flex;flex-direction:column;gap:14px;max-width:46ch;position:relative}
+.soon{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;font:600 .74rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);border:1px solid rgba(245,146,47,.45);padding:8px 12px;border-radius:999px}
+.soon .dot{background:var(--accent);position:relative}
+.soon .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:ping 2.4s var(--ease-out) infinite}
+.app-copy h2{font-size:clamp(2.6rem,6vw,4.2rem);line-height:.88}
+.app-copy p{color:var(--chalk-2);font-size:1.05rem}
+.app-follow{font-size:.95rem!important}
+.app-follow a{color:var(--chalk);text-decoration-color:var(--accent);text-underline-offset:3px}
+.phone{justify-self:center;position:relative;width:200px;aspect-ratio:9/19;border-radius:34px;padding:10px;background:#050505;
+  box-shadow:0 0 0 2px var(--line-2),0 30px 60px -20px rgba(0,0,0,.8);transform:rotate(-6deg)}
+.phone::before{content:"";position:absolute;top:18px;left:50%;width:56px;height:14px;margin-left:-28px;border-radius:10px;background:#050505;z-index:2}
+.phone-screen{height:100%;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(160deg,#1E1E1B,#0F0F0E 70%);text-align:center;padding:16px}
+.phone-screen img{border-radius:50%;box-shadow:0 0 0 3px var(--accent)}
+.phone-screen b{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:1.4rem;line-height:1;margin-top:6px}
+.phone-screen span{font:600 .68rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.phone-screen .bar{display:block;width:70%;height:4px;border-radius:2px;background:var(--line-2);margin-top:18px;overflow:hidden;position:relative}
+.phone-screen .bar::after{content:"";position:absolute;inset:0;width:40%;border-radius:2px;background:var(--accent);animation:load 2.2s var(--ease-in-out) infinite}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+.tiles{padding-bottom:64px}
+@media (hover:hover) and (pointer:fine){ .phone{transition:transform 600ms var(--ease-out)} .app-teaser:hover .phone{transform:rotate(-2deg) translateY(-6px)} }
+@media (max-width:760px){
+  .app-teaser{grid-template-columns:1fr;gap:32px;padding-block:32px;margin-bottom:72px}
+  .phone{width:160px}
+}
+@media (prefers-reduced-motion:reduce){ .soon .dot::after,.phone-screen .bar::after{animation:none} }
+#app{scroll-margin-top:100px}

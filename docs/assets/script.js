@@ -128,7 +128,7 @@ document.querySelector(".menu-btn").addEventListener("click", () => {
 
 // Sezioni che compaiono scorrendo: solo ciò che all'apertura è fuori dallo schermo,
 // così la prima schermata è sempre completa anche senza scorrere.
-const REVEAL = ".space-row,.course,.price-group,.person,.wk-day,.outdoor,.band,.hours,.contacts,.req,.rules,.shot,#orari > div";
+const REVEAL = ".app-teaser,.space-row,.course,.price-group,.person,.wk-day,.outdoor,.band,.hours,.contacts,.req,.rules,.shot,#orari > div";
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver(entries => {
     let i = 0;

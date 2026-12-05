@@ -139,7 +139,7 @@ def nav(current):
             continue
         cls = ' active" aria-current="page' if f == current else ""
         items.append(f'<li><a class="nav-link{cls}" href="{f}" style="--c:{color}">{label}</a></li>')
-    items.append('<li class="menu-extra"><a class="btn" data-tel href="#">Chiama lo 0523 500928</a>'
+    items.append('<li class="menu-extra"><a class="btn" href="index.html#app">La nostra app · in arrivo</a>'
                  '<p>Via Cavour 3 · Roveleto di Cadeo (PC)</p></li>')
     return "\n      ".join(items)
 
@@ -185,7 +185,7 @@ def page(f, title, desc, a=INLINE):
     <ul class="links">
       {nav(f)}
     </ul>
-    <a class="btn nav-call" data-tel href="#">Chiama</a>
+    <a class="btn nav-call" href="index.html#app">La nostra app</a>
     <button class="menu-btn" aria-label="Apri il menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </nav>
 </header>
