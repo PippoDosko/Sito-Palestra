@@ -19,7 +19,7 @@ Sito ufficiale della palestra **ASD Sport's Center Due Cadeo** di Roveleto di Ca
 - Tema scuro con i colori del logo della palestra, pensato prima di tutto per il telefono.
 - Animazioni sobrie, ridotte automaticamente per chi ha attivato "riduci movimento".
 - Pagine leggere (pochi KB ciascuna) e immagini WebP in più misure.
-- **Nessun cookie** e nessun collegamento a servizi esterni: font e mappa sono ospitati nel sito, la mappa satellitare si carica solo su richiesta. Per questo non serve il banner dei cookie.
+- **Nessun cookie** e nessun collegamento a servizi esterni: font e mappa sono ospitati nel sito, la mappa satellitare di Esri si carica solo nella pagina Dove trovarci e non usa cookie. Per questo non serve il banner dei cookie.
 - Sito statico in HTML, CSS e JavaScript, senza framework, pubblicato con GitHub Pages.
 
 ## Come si modifica

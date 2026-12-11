@@ -159,8 +159,6 @@ function loadOnce(tag, attrs) {
   });
 }
 async function showMap() {
-  const btn = mapEl.querySelector("[data-map-load]");
-  btn.disabled = true; btn.textContent = "Caricamento…";
   try {
     if (!window.L) {
       await loadOnce("link", { rel: "stylesheet", href: mapEl.dataset.leafletCss });
@@ -185,15 +183,16 @@ async function showMap() {
       .bindPopup(`<b>Sport's Center 2</b><br>Via Cavour 3, Roveleto di Cadeo<br><a href="${gmaps}" target="_blank" rel="noopener">Apri in Google Maps</a>`);
     // se la mappa era nascosta quando è stata creata, la ridisegna quando torna visibile
     window.refreshMap = () => { map.invalidateSize(); map.setView([lat, lng], 17); };
-  } catch (e) {
-    btn.disabled = false; btn.textContent = "Mappa non disponibile, riprova";
-  }
+  } catch (e) { /* se la mappa non arriva resta la cartolina con il link a Google Maps */ }
 }
+// La mappa si carica da sola quando la sezione sta per entrare nello schermo
 if (mapEl && mapEl.dataset.leafletJs) {
-  const btn = mapEl.querySelector("[data-map-load]");
-  btn.hidden = false;
-  mapEl.querySelector("[data-map-note]").hidden = false;
-  btn.addEventListener("click", showMap);
+  if ("IntersectionObserver" in window) {
+    const mapIo = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { mapIo.disconnect(); showMap(); }
+    }, { rootMargin: "300px 0px" });
+    mapIo.observe(mapEl);
+  } else showMap();
 }
 
 // Menu da telefono: si chiude con Esc
